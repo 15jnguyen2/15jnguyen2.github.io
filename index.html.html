@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name Fitness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-dark: #ffffff;
+      --bg-section: #f5f3ef;
+      --bg-card: #ffffff;
+      --accent: #c5963a;
+      --accent-hover: #d4a94d;
+      --text-primary: #1b2a4a;
+      --text-secondary: #4a5568;
+      --text-muted: #8899aa;
+      --border: #e2ddd5;
+      --navy: #1b2a4a;
+      --font-display: 'Oswald', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(27, 42, 74, 0.06);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 4px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--accent-hover) !important; }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mobile-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      transition: 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      background: linear-gradient(180deg, rgba(245,243,239,0.4) 0%, var(--bg-dark) 100%),
+                  var(--bg-section);
+      /* To add a background image, replace the line above with:
+         background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.9) 100%),
+                     url('your-photo.jpg') center/cover no-repeat;
+      */
+    }
+    .hero-content { max-width: 800px; }
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 550px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SECTIONS (shared) ── */
+    section { padding: 6rem 2rem; }
+    .section-alt { background: var(--bg-section); }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      color: var(--text-secondary);
+      max-width: 600px;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ── FEATURES / WHAT YOU GET ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 2px 8px rgba(27, 42, 74, 0.06);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+    }
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--bg-section);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 2rem;
+      /* To add your photo:
+         background: url('your-photo.jpg') center/cover no-repeat;
+         Then remove the text inside the div.
+      */
+    }
+    .about-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+    .about-text .highlight {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ── RESULTS / TRANSFORMATIONS ── */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .result-card {
+      aspect-ratio: 4/5;
+      background: var(--bg-section);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 2rem;
+      /* To add transformation photos:
+         background: url('transformation1.jpg') center/cover no-repeat;
+      */
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 2px 8px rgba(27, 42, 74, 0.06);
+    }
+    .testimonial-stars {
+      color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .testimonial-card blockquote {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .testimonial-author {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .testimonial-detail {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+    }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 750px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      padding: 1.5rem 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq-question::after {
+      content: '+';
+      font-size: 1.4rem;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    .faq-item.open .faq-question::after {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-answer p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      padding-bottom: 1.5rem;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      text-align: center;
+      padding: 6rem 2rem;
+      background: var(--navy);
+    }
+    .cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+    .cta-banner p {
+      color: #c8d3e0;
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+    .cta-banner .section-eyebrow {
+      color: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-socials a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .footer-socials a:hover { color: var(--accent); }
+    .footer-copy {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(255,255,255,0.97);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-image { aspect-ratio: 1/1; }
+      section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><span>Your</span> Name</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <!-- EDIT: Replace # with your Calendly link -->
+        <li><a href="#" class="nav-cta">Free Consult</a></li>
+      </ul>
+      <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Personal Training &bull; Online &amp; In-Person</p>
+      <h1>Build the body you've always wanted.</h1>
+      <p>Personalized training and nutrition coaching that fits your life, your schedule, and your goals. No cookie-cutter programs.</p>
+      <!-- EDIT: Replace # with your Calendly link -->
+      <a href="#" class="btn btn-primary">Book a Free Consult</a>
+    </div>
+  </section>
+
+
+  <!-- ═══ FEATURES / WHAT YOU GET ═══ -->
+  <section class="section-alt" id="features">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">What You Get</p>
+        <h2 class="section-title">Everything You Need to Succeed</h2>
+        <p class="section-subtitle">Each program is built around your goals, your experience level, and your schedule.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏋️</div>
+          <h3>Custom Workouts</h3>
+          <p>Personalized training programs designed for your body, your goals, and the equipment you have access to.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🥗</div>
+          <h3>Nutrition Coaching</h3>
+          <p>Flexible meal guidance and macro targets that fit your lifestyle. No extreme diets, just sustainable habits.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Progress Tracking</h3>
+          <p>Weekly check-ins with photo comparisons, measurements, and program adjustments to keep you on track.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Direct Access</h3>
+          <p>Message me anytime with questions about form, food, or anything else. You're never left guessing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          Your photo here<br><br>
+          Replace this with a photo by adding<br>
+          background: url('photo.jpg') center/cover;<br>
+          to the .about-image CSS
+        </div>
+        <div class="about-text">
+          <p class="section-eyebrow">My Story</p>
+          <h2>I'm [Your Name]</h2>
+          <p class="highlight">Write your story here. Tell people who you are, why you got into fitness, and what drives you to help others.</p>
+          <p>Talk about your background — how long you've been training, what certifications you hold, and what kind of clients you work with. Keep it real and personal. People hire trainers they connect with.</p>
+          <p>End with what makes you different. Maybe it's your coaching style, your own fitness journey, or the results you've helped others achieve. This is your chance to be human, not a sales pitch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ RESULTS / TRANSFORMATIONS ═══ -->
+  <section class="section-alt" id="results">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Transformations</p>
+        <h2 class="section-title">Real People, Real Results</h2>
+        <p class="section-subtitle">These are actual clients — not stock photos. Their consistency built these results.</p>
+      </div>
+      <div class="results-grid">
+        <div class="result-card">Before &amp; After #1<br><br>Add transformation photos<br>as background images</div>
+        <div class="result-card">Before &amp; After #2<br><br>Add transformation photos<br>as background images</div>
+        <div class="result-card">Before &amp; After #3<br><br>Add transformation photos<br>as background images</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ TESTIMONIALS ═══ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Success Stories</p>
+        <h2 class="section-title">What Clients Are Saying</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote>"Replace this with a real testimonial from a client. Talk about their experience, what changed, and how they felt working with you."</blockquote>
+          <p class="testimonial-author">Client Name</p>
+          <p class="testimonial-detail">Lost 20 lbs in 12 weeks</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote>"Add another testimonial here. The more specific the better — real numbers, real timelines, real emotions."</blockquote>
+          <p class="testimonial-author">Client Name</p>
+          <p class="testimonial-detail">Gained 10 lbs of muscle</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <blockquote>"A third testimonial. Try to show variety — different goals, different body types, different backgrounds."</blockquote>
+          <p class="testimonial-author">Client Name</p>
+          <p class="testimonial-detail">First pull-up at age 35</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="section-alt" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Frequently Asked Questions</p>
+        <h2 class="section-title">Got Questions?</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">How much does coaching cost?</button>
+          <div class="faq-answer"><p>Replace this with your pricing info. You can list packages or say something like "Programs start at $X/month depending on your goals and level of support. Book a free consult and we'll find the right fit."</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do I need a gym membership?</button>
+          <div class="faq-answer"><p>Replace this with your answer. Can you train people at home? Do you work with specific gyms? Be clear about what equipment is needed.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How fast will I see results?</button>
+          <div class="faq-answer"><p>Replace this with honest expectations. Most trainers say 4-6 weeks for noticeable changes with consistency. Set real expectations so clients trust you.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What if I'm a complete beginner?</button>
+          <div class="faq-answer"><p>Replace this with something welcoming. Most clients are beginners. Let them know that's totally fine and you'll meet them where they are.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do you offer online coaching?</button>
+          <div class="faq-answer"><p>Replace this with details about your online vs in-person options, what each includes, and how communication works.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What if I have injuries or limitations?</button>
+          <div class="faq-answer"><p>Replace this with your approach to working around injuries. Mention that you customize every program and can modify exercises as needed.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ CTA BANNER ═══ -->
+  <section class="cta-banner">
+    <div class="container">
+      <p class="section-eyebrow">Take the First Step</p>
+      <h2>Ready to Start Your Transformation?</h2>
+      <p>Book a free 15-minute consult. No pressure, no commitment — just a conversation about your goals.</p>
+      <!-- EDIT: Replace # with your Calendly link -->
+      <a href="#" class="btn btn-primary">Book Your Free Consult</a>
+    </div>
+  </section>
+
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-socials">
+      <!-- EDIT: Replace # with your social media links -->
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">YouTube</a>
+      <a href="#">Email</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Your Name Fitness. All rights reserved.</p>
+  </footer>
+
+
+  <!-- ═══ FAQ TOGGLE SCRIPT ═══ -->
+  <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        // Close all others
+        document.querySelectorAll('.faq-item').forEach(i => {
+          if (i !== item) i.classList.remove('open');
+        });
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
